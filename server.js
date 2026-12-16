@@ -5,6 +5,7 @@ import net from 'net';
 import path from 'path';
 import fs from 'fs';
 import zlib from 'zlib';
+import compression from 'compression';
 import { fileURLToPath } from 'url';
 import { WebSocketServer } from 'ws';
 import { build as buildClient } from './server/build.mjs';
@@ -59,6 +60,8 @@ const sameOrigin = (req) => {
 };
 
 const app = express();
+// Compression (gzip/brotli) for all responses - cuts transfer 60-70%.
+app.use(compression());
 // The assets' customs folder (customs.mjs): its files are served in place of the assets' own.
 const customs = new Customs(ASSETS_DIR);
 // Characters, NPCs, monsters and tile sets as sheets (sheets.mjs): a file's tree with each image's place in its
