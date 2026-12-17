@@ -7,8 +7,8 @@
     "esbuild": true
   },
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --outfile=public/Voyage.js || echo 'BUILD FAILED'",
-    "start": "npm run build && node server.js"
+    "build": "node server/build.mjs",
+    "start": "node server.js"
   },
   "dependencies": {
     "compression": "^1.7.4",
@@ -17,6 +17,6 @@
     "javascript-obfuscator": "^4.0.1",
     "pako": "^2.1.0",
     "smol-toml": "^1.9.1",
-    "ws": "^8.18.0"
+    "ws": "^8.23.3"
   }
 }

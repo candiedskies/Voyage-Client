@@ -147,7 +147,7 @@ node server.js
 # → http://localhost:3000
 ```
 
-The server bundles the client (`src/main.js` → `public/Voyage.js`) on boot via `server/build.mjs`. Point it at the game server with `Relay.Servers` in `conf/client.conf` (see [Settings](#%EF%B8%8F-settings)). Run `node build.mjs` to rebuild the bundle on its own.
+The server bundles the client (`src/main.js` → `public/Voyage.js`) on boot via `server/build.mjs`. Point it at the game server with `Relay.Servers` in `conf/client.conf` (see [Settings](#%EF%B8%8F-settings)). Run `npm run build` to rebuild the bundle on its own.
 
 On start the server also packs your character, NPC, monster and tile-set files into sheets, so crowds and towns load in far fewer requests. The first start takes a little longer; the sheets are kept in `cache/` (you can delete it at any time; it is made again) and your assets folder is never written to. Turn it off with `Server.Sheets = false`.
 
